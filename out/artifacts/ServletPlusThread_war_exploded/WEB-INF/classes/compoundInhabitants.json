@@ -1,0 +1,27 @@
+[
+  {
+    "generalInfo": {"type": "dog",
+      "breed": "no",
+      "gender": "male",
+      "chipCode": "no",
+      "name": "Jo",
+      "color": "brown"
+    },
+    "additionalInfo": {
+      "favoriteMeal": "pumpkin",
+      "temperament": "Protective"
+    },
+    "responsiblePerson": "Regina Gorge",
+    "registrationDate": "18.11.2025",
+    "vaccinationInfo": [
+      {
+        "type": "A",
+        "date": "21.12.2005"
+      },
+      {
+        "type": "B",
+        "date": "15.10.2005"
+      }
+    ]
+  }
+]
