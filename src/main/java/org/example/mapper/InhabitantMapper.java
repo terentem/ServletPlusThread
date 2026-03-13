@@ -1,6 +1,7 @@
 package org.example.mapper;
 
 import org.example.domain.Inhabitant;
+import org.example.web.dto.GeneralInfoDto;
 import org.example.web.dto.InhabitantDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

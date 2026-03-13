@@ -18,11 +18,11 @@ public class ContextListener implements ServletContextListener {
         int cores = Runtime.getRuntime().availableProcessors();
         System.out.println("Number of processor's cores = " + cores);
         executor = new ThreadPoolExecutor(
-                1,
-                1,
+                3,
+                3,
                 0L,
                 TimeUnit.SECONDS,
-                new ArrayBlockingQueue<>(4),
+                new ArrayBlockingQueue<>(3),
                 new ThreadFactory() {
                     @Override
                     public Thread newThread(Runnable r) {

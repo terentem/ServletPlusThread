@@ -35,7 +35,7 @@ public class InhabitantServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
+        String task_result;
         if (executor == null) {
             response.sendError(500, "Серверна помилка: пул потоків не ініціалізовано.");
             return;
@@ -45,7 +45,7 @@ public class InhabitantServlet extends HttpServlet {
             executor.submit(() -> {
                 //System.out.println("START WORK IN: " + Thread.currentThread().getName());
                 try {
-                    Thread.sleep(5000);
+                    Thread.sleep(15000);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
@@ -63,8 +63,8 @@ public class InhabitantServlet extends HttpServlet {
 
             //Add length header
             response.setContentLength(jsonBody.getBytes(StandardCharsets.UTF_8).length);
-
-            System.out.println("Task was compleated. Now in queue " + executor.getQueue().size());
+            task_result="Sussess";
+            System.out.println("Task was compleated with result " +task_result +". Now in queue " + executor.getQueue().size());
 
             //Push response
             response.getWriter().print(jsonBody);
@@ -73,6 +73,8 @@ public class InhabitantServlet extends HttpServlet {
         } catch (RejectedExecutionException e) {
             // коли буде > 5 запитів одночасно
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Мій пул переповнений!");
+            task_result="500 The pool is overloaded";
+            System.out.println("Task was compleated with result " +task_result +". Now in queue " + executor.getQueue().size());
         } catch (Exception e) {
             e.printStackTrace();
         }
